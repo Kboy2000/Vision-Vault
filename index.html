@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Vault - Innovation Pipeline Builder</title>
+    <meta name="description"
+        content="Transform raw ideas into organized innovation pipelines with AI-powered clustering and categorization">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🔮</div>
+                    <div class="logo-text">
+                        <h1>Vision Vault</h1>
+                        <p>Innovation Pipeline Builder</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="nav-btn active" data-view="pipeline">Pipeline</button>
+                    <button class="nav-btn" data-view="dashboard">Dashboard</button>
+                    <button class="nav-btn" data-view="map">Map</button>
+                    </nav>
+                    <div class="divider"></div>
+                    <button class="btn btn-icon" id="themeToggle" title="Toggle Theme">
+                        <span class="theme-icon-light">☀️</span>
+                        <span class="theme-icon-dark" style="display: none;">🌙</span>
+                    </button>
+                    <button class="btn btn-secondary" id="clearAllBtn">
+                        <span>🗑️</span> Clear All
+                    </button>
+                    <button class="btn btn-secondary" id="exportBtn">
+                        <span>📥</span> Export
+                    </button>
+                    <button class="btn btn-primary" id="processIdeasBtn">
+                        <span>✨</span> Process Ideas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+
+            <!-- Dashboard View -->
+            <section class="dashboard-section" id="dashboardSection" style="display: none;">
+                <div class="section-header">
+                    <h2>Innovation Intelligence</h2>
+                    <p>AI-powered insights, trends, and quality analysis</p>
+                </div>
+                <div class="dashboard-grid" id="dashboardContent">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section" id="inputSection">
+                <div class="section-header">
+                    <h2>Submit Your Ideas</h2>
+                    <p>Enter ideas one per line, or paste a batch of ideas to process</p>
+                </div>
+
+                <div class="input-container">
+                    <textarea id="ideaInput" class="idea-input" placeholder="Enter your ideas here... (one per line)
+
+Examples:
+• Add dark mode to improve user experience at night
+• Automate weekly report generation to save time
+• Integrate with Slack for better team notifications
+• Implement AI-powered search suggestions
+• Create mobile app for iOS and Android
+• Add A/B testing framework for experiments
+• Improve page load speed by optimizing images
+• Build analytics dashboard for tracking KPIs" rows="12"></textarea>
+
+                    <div class="input-footer">
+                        <div class="input-stats">
+                            <span id="ideaCount">0 ideas</span>
+                        </div>
+                        <div class="input-actions">
+                            <button class="btn btn-text" id="loadSampleBtn">Load Sample Ideas</button>
+                            <button class="btn btn-primary" id="addIdeasBtn">
+                                <span>➕</span> Add Ideas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Ideas List -->
+                <div class="current-ideas" id="currentIdeasContainer" style="display: none;">
+                    <div class="section-header">
+                        <h3>Current Ideas (<span id="totalIdeasCount">0</span>)</h3>
+                    </div>
+                    <div class="ideas-list" id="currentIdeasList"></div>
+                </div>
+            </section>
+
+            <!-- Pipeline Section -->
+            <section class="pipeline-section" id="pipelineSection" style="display: none;">
+                <div class="section-header">
+                    <h2>Innovation Pipeline</h2>
+                    <p>Organized clusters with intelligent categorization and recommendations</p>
+                    <div class="pipeline-controls">
+                        <div class="search-container">
+                            <input type="text" id="smartSearchInput" class="smart-search-input"
+                                placeholder="Smart Search (e.g., 'show onboarding ideas')...">
+                        </div>
+                        <select id="sortBy" class="select-input">
+                            <option value="priority">Sort by Priority</option>
+                            <option value="value">Sort by Value</option>
+                            <option value="impact">Sort by Impact</option>
+                            <option value="size">Sort by Cluster Size</option>
+                        </select>
+                        <select id="filterCategory" class="select-input">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pipeline Stats -->
+                <div class="pipeline-stats" id="pipelineStats"></div>
+
+                <!-- Clusters Grid -->
+                <div class="clusters-grid" id="clustersGrid"></div>
+            </section>
+
+            <!-- Visualization Section -->
+            <section class="visualization-section" id="visualizationSection" style="display: none;">
+                <div class="section-header">
+                    <h2>Innovation Ecosystem</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" onclick="app.renderMap()">
+                            <span>🔄</span> Reset
+                        </button>
+                    </div>
+                </div>
+                <div class="dashboard-card" style="height: 600px; padding: 1rem; overflow: hidden;">
+                    <div id="ideaMap" style="width: 100%; height: 100%;"></div>
+                </div>
+            </section>
+
+            <!-- Innovation Snapshot -->
+            <section class="snapshot-section" id="snapshotSection" style="display: none;">
+                <div class="section-header">
+                    <h2>📊 Innovation Pipeline Snapshot</h2>
+                </div>
+                <div class="snapshot-content" id="snapshotContent"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-overlay" id="exportModalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Innovation Pipeline</h3>
+                <button class="modal-close" id="exportModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Choose export format:</p>
+                <div class="export-options">
+                    <button class="btn btn-primary export-option" data-format="json">
+                        <span>📄</span>
+                        <div>
+                            <strong>JSON</strong>
+                            <small>Structured data format</small>
+                        </div>
+                    </button>
+                    <button class="btn btn-primary export-option" data-format="markdown">
+                        <span>📝</span>
+                        <div>
+                            <strong>Markdown</strong>
+                            <small>Human-readable document</small>
+                        </div>
+                    </button>
+                    <button class="btn btn-primary export-option" data-format="csv">
+                        <span>📊</span>
+                        <div>
+                            <strong>CSV</strong>
+                            <small>Spreadsheet format</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing ideas with AI...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="utils.js"></script>
+    <script src="clustering-engine.js"></script>
+    <script src="categorization-engine.js"></script>
+    <script src="rating-engine.js"></script>
+    <script src="experiment-engine.js"></script>
+    <script src="quality-engine.js"></script>
+    <script src="dashboard-engine.js"></script>
+    <script src="lifecycle-engine.js"></script>
+    <script src="collaboration-engine.js"></script>
+    <script src="refinement-engine.js"></script>
+    <script src="visualization-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
